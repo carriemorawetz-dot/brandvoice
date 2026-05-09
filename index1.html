@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Brand Voice Fragebogen – Online Business Makery</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --azur: #0256a3;
+  --sky: #89b6da;
+  --coolgrey: #e3e3e8;
+  --sand: #ccb59f;
+  --mandarine: #df8c32;
+  --gold: #f3c559;
+  --text: #2c2c3a;
+  --muted: #7a7a8a;
+  --light: #f6f5f2;
+  --white: #ffffff;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  color: var(--text);
+  background: var(--light);
+  min-height: 100vh;
+  padding: 0;
+  margin: 0;
+}
+
+.page {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 32px 20px 80px;
+}
+
+/* HEADER */
+.header {
+  background: var(--azur);
+  border-radius: 20px;
+  padding: 36px 32px 32px;
+  margin-bottom: 32px;
+  position: relative;
+  overflow: hidden;
+}
+.header::before {
+  content: '';
+  position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  background: var(--sky);
+  opacity: 0.12;
+  border-radius: 50%;
+}
+.header::after {
+  content: '';
+  position: absolute;
+  bottom: -40px; left: 30%;
+  width: 160px; height: 160px;
+  background: var(--gold);
+  opacity: 0.08;
+  border-radius: 50%;
+}
+.eyebrow {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: var(--sky);
+  margin-bottom: 10px;
+  position: relative;
+}
+.header-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(22px, 5vw, 30px);
+  font-weight: 600;
+  color: #fff;
+  line-height: 1.25;
+  position: relative;
+  margin-bottom: 12px;
+}
+.header-title em { font-style: italic; color: var(--gold); }
+.header-sub {
+  font-size: 13.5px;
+  color: rgba(255,255,255,0.78);
+  line-height: 1.75;
+  position: relative;
+  max-width: 520px;
+}
+.header-meta {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+  position: relative;
+}
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: rgba(255,255,255,0.13);
+  color: rgba(255,255,255,0.9);
+  font-size: 11px;
+  border-radius: 20px;
+  padding: 5px 14px;
+}
+
+/* PROGRESS */
+.progress-wrap {
+  background: var(--white);
+  border-radius: 14px;
+  padding: 18px 22px;
+  margin-bottom: 28px;
+  border: 1px solid var(--coolgrey);
+}
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 10px;
+}
+.progress-label span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.progress-label strong {
+  font-size: 12px;
+  color: var(--azur);
+  font-weight: 500;
+}
+.progress-bar {
+  height: 5px;
+  background: var(--coolgrey);
+  border-radius: 10px;
+  overflow: hidden;
+}
+.progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--azur), var(--sky));
+  border-radius: 10px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+.progress-steps {
+  display: flex;
+  gap: 6px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+.step-dot {
+  font-size: 10px;
+  color: var(--muted);
+  background: var(--light);
+  border-radius: 20px;
+  padding: 3px 10px;
+  transition: all 0.3s;
+}
+.step-dot.active {
+  background: var(--azur);
+  color: white;
+}
+.step-dot.done {
+  background: var(--sky);
+  color: white;
+}
+
+/* KAPITEL */
+.kapitel {
+  background: var(--white);
+  border-radius: 18px;
+  padding: 28px 28px 24px;
+  margin-bottom: 20px;
+  border: 1px solid var(--coolgrey);
+  transition: box-shadow 0.3s;
+}
+.kapitel:focus-within {
+  box-shadow: 0 4px 24px rgba(2,86,163,0.08);
+  border-color: var(--sky);
+}
+.kapitel-header {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  margin-bottom: 20px;
+}
+.kapitel-num {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  background: var(--azur);
+  color: white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 500;
+  margin-top: 2px;
+}
+.kapitel-num.mandarine { background: var(--mandarine); }
+.kapitel-num.gold { background: var(--gold); color: #412402; }
+.kapitel-num.sand { background: var(--sand); color: #3d2a1a; }
+.kapitel-num.sky { background: var(--sky); color: var(--azur); }
+
+.kapitel-info { flex: 1; }
+.kapitel-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 17px;
+  font-weight: 600;
+  color: var(--azur);
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+.kapitel-desc {
+  font-size: 12.5px;
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* FRAGEN */
+.frage {
+  margin-bottom: 20px;
+}
+.frage:last-child { margin-bottom: 0; }
+
+.frage-label {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--text);
+  margin-bottom: 8px;
+  line-height: 1.5;
+}
+.frage-hint {
+  font-size: 11.5px;
+  color: var(--muted);
+  margin-bottom: 8px;
+  line-height: 1.55;
+  font-style: italic;
+}
+
+textarea, input[type="text"] {
+  width: 100%;
+  background: var(--light);
+  border: 1.5px solid var(--coolgrey);
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  color: var(--text);
+  line-height: 1.65;
+  resize: vertical;
+  transition: border-color 0.2s, background 0.2s;
+  outline: none;
+}
+textarea:focus, input[type="text"]:focus {
+  border-color: var(--sky);
+  background: #fff;
+}
+textarea { min-height: 90px; }
+textarea.tall { min-height: 140px; }
+textarea.xtall { min-height: 200px; }
+
+/* CHECKBOX GRUPPE */
+.checkbox-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-top: 4px;
+}
+@media (max-width: 480px) { .checkbox-grid { grid-template-columns: 1fr; } }
+.check-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--light);
+  border: 1.5px solid var(--coolgrey);
+  border-radius: 9px;
+  padding: 9px 12px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 12.5px;
+  color: var(--text);
+  user-select: none;
+}
+.check-item:hover { border-color: var(--sky); }
+.check-item input { display: none; }
+.check-item.selected {
+  background: rgba(2,86,163,0.07);
+  border-color: var(--azur);
+  color: var(--azur);
+  font-weight: 500;
+}
+.check-box {
+  width: 16px;
+  height: 16px;
+  border: 1.5px solid var(--coolgrey);
+  border-radius: 4px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  transition: all 0.2s;
+  background: white;
+}
+.check-item.selected .check-box {
+  background: var(--azur);
+  border-color: var(--azur);
+  color: white;
+}
+
+/* DIVIDER */
+.divider {
+  border: none;
+  border-top: 1px solid var(--coolgrey);
+  margin: 16px 0;
+}
+
+/* TEXTE EINFÜGEN */
+.text-upload-box {
+  background: rgba(137,182,218,0.08);
+  border: 1.5px dashed var(--sky);
+  border-radius: 12px;
+  padding: 16px 18px;
+  margin-bottom: 12px;
+}
+.text-upload-label {
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--azur);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.text-upload-label .optional {
+  font-size: 10px;
+  color: var(--muted);
+  font-weight: 400;
+  background: var(--coolgrey);
+  border-radius: 10px;
+  padding: 2px 8px;
+}
+
+/* TIP */
+.tip {
+  background: rgba(137,182,218,0.1);
+  border-left: 3px solid var(--sky);
+  border-radius: 0 10px 10px 0;
+  padding: 11px 14px;
+  margin: 12px 0;
+  font-size: 12px;
+  color: #0256a3cc;
+  line-height: 1.65;
+}
+.tip strong { font-weight: 500; color: var(--azur); }
+
+/* EXPORT */
+.export-section {
+  background: var(--azur);
+  border-radius: 20px;
+  padding: 32px 28px;
+  text-align: center;
+  margin-top: 32px;
+}
+.export-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 8px;
+}
+.export-sub {
+  font-size: 13px;
+  color: rgba(255,255,255,0.75);
+  line-height: 1.65;
+  margin-bottom: 24px;
+}
+.export-btn {
+  display: inline-block;
+  background: var(--gold);
+  color: #412402;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 14px 32px;
+  border-radius: 12px;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.15s;
+  letter-spacing: 0.2px;
+}
+.export-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+.result-area {
+  display: none;
+  background: white;
+  border-radius: 14px;
+  padding: 22px;
+  margin-top: 20px;
+  text-align: left;
+  border: 1px solid var(--coolgrey);
+}
+.result-area.visible { display: block; }
+.result-label-top {
+  font-size: 10px;
+  font-weight: 500;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+.result-text {
+  font-size: 12.5px;
+  color: var(--text);
+  line-height: 1.8;
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--light);
+  border-radius: 10px;
+  padding: 16px;
+  max-height: 400px;
+  overflow-y: auto;
+}
+.copy-result-btn {
+  margin-top: 14px;
+  background: var(--azur);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 10px 22px;
+  font-family: 'DM Sans', sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: opacity 0.2s;
+  width: 100%;
+}
+.copy-result-btn:hover { opacity: 0.85; }
+.copy-result-btn.copied { background: var(--sky); }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">Marketing Basis für KI · Schritt 2 von 3</div>
+    <h1 class="header-title">Deine <em>Brand Voice</em><br>für Claude definieren</h1>
+    <p class="header-sub">Fülle diesen Fragebogen aus — und Claude lernt wie du wirklich klingst. Nicht annähernd. Genau.</p>
+    <div class="header-meta">
+      <span class="badge">⏱ Ca. 20–30 Minuten</span>
+      <span class="badge">✦ 6 Abschnitte</span>
+      <span class="badge">→ Ergebnis kopieren & in Claude einfügen</span>
+    </div>
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="progress-wrap">
+    <div class="progress-label">
+      <span>Fortschritt</span>
+      <strong id="progress-text">0 von 6 Abschnitten ausgefüllt</strong>
+    </div>
+    <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    <div class="progress-steps">
+      <span class="step-dot" id="dot-1">1 · Ton & Energie</span>
+      <span class="step-dot" id="dot-2">2 · Sprache</span>
+      <span class="step-dot" id="dot-3">3 · Werte</span>
+      <span class="step-dot" id="dot-4">4 · Leserin</span>
+      <span class="step-dot" id="dot-5">5 · Grenzen</span>
+      <span class="step-dot" id="dot-6">6 · Deine Texte</span>
+    </div>
+  </div>
+
+  <!-- KAPITEL 1: TON & ENERGIE -->
+  <div class="kapitel" id="k1">
+    <div class="kapitel-header">
+      <div class="kapitel-num">1</div>
+      <div class="kapitel-info">
+        <div class="kapitel-title">Ton & Energie</div>
+        <div class="kapitel-desc">Wie klingst du — wenn du ganz du bist?</div>
+      </div>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Wenn deine Stimme ein Raum wäre — wie würde er sich anfühlen?</div>
+      <div class="frage-hint">Wähle alles was passt.</div>
+      <div class="checkbox-grid" id="raum-checks">
+        <label class="check-item"><input type="checkbox" value="warm und einladend"><span class="check-box">✓</span>warm und einladend</label>
+        <label class="check-item"><input type="checkbox" value="klar und direkt"><span class="check-box">✓</span>klar und direkt</label>
+        <label class="check-item"><input type="checkbox" value="energetisch und mitreißend"><span class="check-box">✓</span>energetisch und mitreißend</label>
+        <label class="check-item"><input type="checkbox" value="ruhig und geerdet"><span class="check-box">✓</span>ruhig und geerdet</label>
+        <label class="check-item"><input type="checkbox" value="mutig und unverblümt"><span class="check-box">✓</span>mutig und unverblümt</label>
+        <label class="check-item"><input type="checkbox" value="verspielt und leicht"><span class="check-box">✓</span>verspielt und leicht</label>
+        <label class="check-item"><input type="checkbox" value="tief und nachdenklich"><span class="check-box">✓</span>tief und nachdenklich</label>
+        <label class="check-item"><input type="checkbox" value="professionell und souverän"><span class="check-box">✓</span>professionell und souverän</label>
+      </div>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Welche 3–5 Adjektive beschreiben deinen Ton am besten — in deinen eigenen Worten?</div>
+      <div class="frage-hint">Nicht was du sein möchtest, sondern wie du wirklich klingst.</div>
+      <textarea id="k1-adjektive" placeholder="z.B. direkt, warm, ungeschönt, mutig, persönlich ..."></textarea>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Wenn du einen Text schreibst der sich wirklich nach dir anfühlt — welches Gefühl hast du dabei?</div>
+      <textarea id="k1-gefuehl" placeholder="z.B. Ich fühle mich leicht, es fließt einfach. Oder: Ich bin direkt, ohne Umschweife. Ich rede wie mit einer Freundin ..." class="tall"></textarea>
+    </div>
+  </div>
+
+  <!-- KAPITEL 2: SPRACHE & RHYTHMUS -->
+  <div class="kapitel" id="k2">
+    <div class="kapitel-header">
+      <div class="kapitel-num mandarine">2</div>
+      <div class="kapitel-info">
+        <div class="kapitel-title">Sprache & Rhythmus</div>
+        <div class="kapitel-desc">Wie baust du Sätze — und was ist deine sprachliche Handschrift?</div>
+      </div>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Wie sind deine Sätze typischerweise?</div>
+      <div class="checkbox-grid">
+        <label class="check-item"><input type="checkbox" value="Kurz und knackig — ein Gedanke pro Satz"><span class="check-box">✓</span>Kurz und knackig</label>
+        <label class="check-item"><input type="checkbox" value="Lange Bögen mit Aufbau und Tiefe"><span class="check-box">✓</span>Lange Bögen mit Tiefe</label>
+        <label class="check-item"><input type="checkbox" value="Gemischt — kurze Punchlines nach längeren Gedanken"><span class="check-box">✓</span>Gemischt — kurze Punchlines</label>
+        <label class="check-item"><input type="checkbox" value="Fragen die zum Nachdenken bringen"><span class="check-box">✓</span>Viele rhetorische Fragen</label>
+        <label class="check-item"><input type="checkbox" value="Wiederholungen für Rhythmus und Betonung"><span class="check-box">✓</span>Wiederholungen für Rhythmus</label>
+        <label class="check-item"><input type="checkbox" value="Ellipsen ... und bewusste Pausen"><span class="check-box">✓</span>Ellipsen & bewusste Pausen</label>
+      </div>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Gibt es Wörter oder Formulierungen die du immer wieder benutzt?</div>
+      <div class="frage-hint">Lieblingsworte, typische Phrasen, Wörter die einfach immer auftauchen.</div>
+      <textarea id="k2-lieblingsworte" placeholder="z.B. 'ehrlich gesagt', 'das ist der Punkt', 'weil', 'Moment mal' — was taucht bei dir immer wieder auf?"></textarea>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Nutzt du Humor in deinen Texten — und wenn ja, wie?</div>
+      <div class="frage-hint">Selbstironie, leichte Leichtigkeit, gar nicht, Wortspiele?</div>
+      <textarea id="k2-humor" placeholder="z.B. Ich bin manchmal selbstironisch. Ich mache keine Witze aber bin locker. Oder: Ich bin sehr ernst und direkt ..." style="min-height:80px;"></textarea>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Wie transportierst du Emotionen in deinen Texten?</div>
+      <div class="checkbox-grid">
+        <label class="check-item"><input type="checkbox" value="Ich benenne Gefühle direkt"><span class="check-box">✓</span>Gefühle direkt benennen</label>
+        <label class="check-item"><input type="checkbox" value="Ich nutze Bilder und Metaphern"><span class="check-box">✓</span>Bilder & Metaphern</label>
+        <label class="check-item"><input type="checkbox" value="Ich erzähle Geschichten aus meinem Leben"><span class="check-box">✓</span>Persönliche Geschichten</label>
+        <label class="check-item"><input type="checkbox" value="Ich stelle Fragen die das Gefühl auslösen"><span class="check-box">✓</span>Fragen die berühren</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- KAPITEL 3: WERTE & KERNBOTSCHAFT -->
+  <div class="kapitel" id="k3">
+    <div class="kapitel-header">
+      <div class="kapitel-num gold">3</div>
+      <div class="kapitel-info">
+        <div class="kapitel-title">Werte & Kernbotschaft</div>
+        <div class="kapitel-desc">Was steckt hinter allem was du sagst?</div>
+      </div>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Worum geht es dir in deinen Texten wirklich — tiefer als das Thema selbst?</div>
+      <div class="frage-hint">Was willst du mit deinen Worten in der Welt bewegen? Was ist dein roter Faden?</div>
+      <textarea id="k3-roterfaden" class="tall" placeholder="z.B. Es geht mir darum, dass Frauen aufhören klein zu denken. Dass sie sich erlauben, wirklich zu wollen was sie wollen. Ich will mutig machen — nicht nur informieren ..."></textarea>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Gibt es Themen über die du immer wieder schreibst — ohne es bewusst zu planen?</div>
+      <textarea id="k3-themen" placeholder="z.B. Freiheit, Authentizität, Geld verdienen ohne sich zu verbiegen, Mut, Mutter sein und trotzdem Unternehmerin ..."></textarea>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Welche Werte spiegeln sich in deinen Texten wider — auch unausgesprochen?</div>
+      <div class="frage-hint">Wähle alles was passt.</div>
+      <div class="checkbox-grid">
+        <label class="check-item"><input type="checkbox" value="Ehrlichkeit und Klarheit über alles"><span class="check-box">✓</span>Ehrlichkeit über alles</label>
+        <label class="check-item"><input type="checkbox" value="Freiheit und Selbstbestimmung"><span class="check-box">✓</span>Freiheit & Selbstbestimmung</label>
+        <label class="check-item"><input type="checkbox" value="Mut zum Anderssein"><span class="check-box">✓</span>Mut zum Anderssein</label>
+        <label class="check-item"><input type="checkbox" value="Wirkung und Ergebnisse zählen"><span class="check-box">✓</span>Wirkung & Ergebnisse</label>
+        <label class="check-item"><input type="checkbox" value="Gemeinschaft und Unterstützung"><span class="check-box">✓</span>Gemeinschaft</label>
+        <label class="check-item"><input type="checkbox" value="Wachstum und Transformation"><span class="check-box">✓</span>Wachstum & Transformation</label>
+        <label class="check-item"><input type="checkbox" value="Authentizität vor Perfektion"><span class="check-box">✓</span>Authentizität vor Perfektion</label>
+        <label class="check-item"><input type="checkbox" value="Einfachheit und Klarheit"><span class="check-box">✓</span>Einfachheit & Klarheit</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- KAPITEL 4: BEZIEHUNG ZUR LESERIN -->
+  <div class="kapitel" id="k4">
+    <div class="kapitel-header">
+      <div class="kapitel-num sky">4</div>
+      <div class="kapitel-info">
+        <div class="kapitel-title">Deine Beziehung zur Leserin</div>
+        <div class="kapitel-desc">Wie sprichst du mit ihr — und was soll sie fühlen?</div>
+      </div>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Als was begegnest du deiner Leserin in deinen Texten?</div>
+      <div class="checkbox-grid">
+        <label class="check-item"><input type="checkbox" value="Als Freundin die versteht und da ist"><span class="check-box">✓</span>Als Freundin</label>
+        <label class="check-item"><input type="checkbox" value="Als Mentorin die führt und fordert"><span class="check-box">✓</span>Als Mentorin</label>
+        <label class="check-item"><input type="checkbox" value="Als Expertin die Klarheit schafft"><span class="check-box">✓</span>Als Expertin</label>
+        <label class="check-item"><input type="checkbox" value="Als jemand der auf Augenhöhe spricht"><span class="check-box">✓</span>Auf Augenhöhe</label>
+      </div>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Was soll deine Leserin fühlen wenn sie deinen Text zu Ende gelesen hat?</div>
+      <textarea id="k4-gefuehl-leserin" class="tall" placeholder="z.B. Sie soll sich gesehen fühlen. Motiviert. Sie soll denken: 'Genau das brauch ich.' Oder sie soll aufatmen weil jemand es ausspricht ..."></textarea>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Welcher deiner bisherigen Texte fühlt sich am meisten nach dir an — und warum?</div>
+      <div class="frage-hint">Du musst den Text nicht einfügen — beschreibe nur worum es ging und was ihn so besonders macht.</div>
+      <textarea id="k4-lieblingstext" placeholder="z.B. Ein Instagram-Post über das Kassiererinnenjob-Moment. Er war ehrlich, verletzlich, und trotzdem stark. Das bin ich."></textarea>
+    </div>
+  </div>
+
+  <!-- KAPITEL 5: GRENZEN & NIE-WORTE -->
+  <div class="kapitel" id="k5">
+    <div class="kapitel-header">
+      <div class="kapitel-num sand">5</div>
+      <div class="kapitel-info">
+        <div class="kapitel-title">Grenzen & Nie-Worte</div>
+        <div class="kapitel-desc">Was passt nie zu dir — und was würdest du niemals schreiben?</div>
+      </div>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Welche Wörter oder Formulierungen kommen dir niemals aus der Feder?</div>
+      <div class="frage-hint">Das sind die wichtigsten! Claude muss wissen was er weglassen soll.</div>
+      <textarea id="k5-nieworte" class="tall" placeholder="z.B. 'Empowerment', 'synergistisch', 'curated', 'transformative Journey' — zu englisch, zu coach-klischeehaft. Oder: Ich schreibe nie in der dritten Person über mich selbst ..."></textarea>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Welcher Ton würde sich absolut falsch anfühlen?</div>
+      <div class="checkbox-grid">
+        <label class="check-item"><input type="checkbox" value="Zu förmlich und distanziert"><span class="check-box">✓</span>Zu förmlich & distanziert</label>
+        <label class="check-item"><input type="checkbox" value="Zu anbiedernde Kumpelsprache"><span class="check-box">✓</span>Kumpelhafte Anbiederei</label>
+        <label class="check-item"><input type="checkbox" value="Zu viele Anglizismen und Business-Buzzwords"><span class="check-box">✓</span>Business-Buzzwords</label>
+        <label class="check-item"><input type="checkbox" value="Zu weich und unverbindlich"><span class="check-box">✓</span>Zu weich & unverbindlich</label>
+        <label class="check-item"><input type="checkbox" value="Übermäßig emotional und dramatisch"><span class="check-box">✓</span>Zu dramatisch & emotional</label>
+        <label class="check-item"><input type="checkbox" value="Aufgeblähte lange Sätze ohne Kern"><span class="check-box">✓</span>Aufgebläht & ohne Kern</label>
+      </div>
+    </div>
+
+    <div class="frage">
+      <div class="frage-label">Was unterscheidet dich von typischen Coach-Texten?</div>
+      <textarea id="k5-unterschied" placeholder="z.B. Ich verkaufe keine heile Welt. Ich bin ehrlich über Schwierigkeiten. Ich sage nicht 'du schaffst das' ohne Substanz dahinter ..."></textarea>
+    </div>
+  </div>
+
+  <!-- KAPITEL 6: DEINE ECHTEN TEXTE -->
+  <div class="kapitel" id="k6">
+    <div class="kapitel-header">
+      <div class="kapitel-num">6</div>
+      <div class="kapitel-info">
+        <div class="kapitel-title">Deine echten Texte</div>
+        <div class="kapitel-desc">Füge 2–4 Texte ein die sich wirklich nach dir anfühlen. Das ist die wichtigste Referenz für Claude.</div>
+      </div>
+    </div>
+
+    <div class="tip"><strong>Welche Texte eignen sich?</strong> Instagram-Posts, E-Mails an deine Liste, WhatsApp-Nachrichten, Website-Texte — am besten solche die dir selbst am stärksten gefallen. Nicht die poliertesten. Die echtesten.</div>
+
+    <div class="text-upload-box">
+      <div class="text-upload-label">Text 1 <span style="color:var(--mandarine);font-size:11px;">Pflicht</span></div>
+      <textarea id="k6-text1" class="xtall" placeholder="Füge hier deinen ersten Text ein — z.B. einen Instagram-Post oder eine E-Mail die sich sehr nach dir anfühlt ..."></textarea>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;">Woher stammt dieser Text?</div>
+      <input type="text" id="k6-quelle1" placeholder="z.B. Instagram-Post, Oktober 2024" style="margin-top:6px;min-height:unset;padding:9px 12px;">
+    </div>
+
+    <div class="text-upload-box">
+      <div class="text-upload-label">Text 2 <span class="optional">empfohlen</span></div>
+      <textarea id="k6-text2" class="xtall" placeholder="Zweiter Text — idealerweise aus einem anderen Format (z.B. E-Mail wenn Text 1 ein Post war) ..."></textarea>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;">Woher stammt dieser Text?</div>
+      <input type="text" id="k6-quelle2" placeholder="z.B. Newsletter, März 2025" style="margin-top:6px;min-height:unset;padding:9px 12px;">
+    </div>
+
+    <div class="text-upload-box">
+      <div class="text-upload-label">Text 3 <span class="optional">optional</span></div>
+      <textarea id="k6-text3" class="xtall" placeholder="Dritter Text — optional, aber je mehr echte Beispiele, desto besser lernt Claude deinen Rhythmus ..."></textarea>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;">Woher stammt dieser Text?</div>
+      <input type="text" id="k6-quelle3" placeholder="z.B. WhatsApp-Nachricht, Website" style="margin-top:6px;min-height:unset;padding:9px 12px;">
+    </div>
+
+    <div class="text-upload-box">
+      <div class="text-upload-label">Text 4 <span class="optional">optional</span></div>
+      <textarea id="k6-text4" class="xtall" placeholder="Vierter Text — optional ..."></textarea>
+      <div style="font-size:11px;color:var(--muted);margin-top:6px;">Woher stammt dieser Text?</div>
+      <input type="text" id="k6-quelle4" placeholder="z.B. Salespage-Abschnitt" style="margin-top:6px;min-height:unset;padding:9px 12px;">
+    </div>
+  </div>
+
+  <!-- EXPORT -->
+  <div class="export-section">
+    <div class="export-title">Bereit für Claude ✦</div>
+    <p class="export-sub">Klicke auf den Button — deine Antworten werden zu einem fertigen Analyse-Prompt zusammengefasst. Den kopierst du dann einfach in Claude.</p>
+    <button class="export-btn" onclick="generateResult()">→ Ergebnis generieren & kopieren</button>
+
+    <div class="result-area" id="result-area">
+      <div class="result-label-top">Dein fertiger Prompt für Claude</div>
+      <div class="result-text" id="result-text"></div>
+      <button class="copy-result-btn" id="copy-btn" onclick="copyResult()">Prompt kopieren ↗</button>
+    </div>
+  </div>
+
+</div>
+
+<script>
+// Checkbox interaktivität
+document.querySelectorAll('.check-item').forEach(item => {
+  item.addEventListener('click', function() {
+    const input = this.querySelector('input[type="checkbox"]');
+    input.checked = !input.checked;
+    this.classList.toggle('selected', input.checked);
+    updateProgress();
+  });
+});
+
+// Textarea & input events
+document.querySelectorAll('textarea, input[type="text"]').forEach(el => {
+  el.addEventListener('input', updateProgress);
+});
+
+function getChecked(container) {
+  return Array.from(document.querySelectorAll(`#${container} .check-item.selected`))
+    .map(i => i.textContent.trim().replace('✓', '').trim());
+}
+
+function val(id) {
+  const el = document.getElementById(id);
+  return el ? el.value.trim() : '';
+}
+
+function sectionFilled(num) {
+  switch(num) {
+    case 1: return val('k1-adjektive').length > 0 || document.querySelectorAll('#k1 .check-item.selected').length > 0;
+    case 2: return val('k2-lieblingsworte').length > 0 || document.querySelectorAll('#k2 .check-item.selected').length > 0;
+    case 3: return val('k3-roterfaden').length > 0 || document.querySelectorAll('#k3 .check-item.selected').length > 0;
+    case 4: return val('k4-gefuehl-leserin').length > 0 || document.querySelectorAll('#k4 .check-item.selected').length > 0;
+    case 5: return val('k5-nieworte').length > 0 || document.querySelectorAll('#k5 .check-item.selected').length > 0;
+    case 6: return val('k6-text1').length > 0;
+  }
+  return false;
+}
+
+function updateProgress() {
+  let filled = 0;
+  for (let i = 1; i <= 6; i++) {
+    const dot = document.getElementById(`dot-${i}`);
+    if (sectionFilled(i)) {
+      filled++;
+      dot.className = 'step-dot done';
+    } else {
+      dot.className = 'step-dot';
+    }
+  }
+  document.getElementById('progress-text').textContent = `${filled} von 6 Abschnitten ausgefüllt`;
+  document.getElementById('progress-fill').style.width = `${Math.round(filled / 6 * 100)}%`;
+}
+
+function generateResult() {
+  // Abschnitt 1
+  const raumGefuehl = Array.from(document.querySelectorAll('#k1 .check-item.selected')).map(i => i.textContent.trim().replace('✓','').trim());
+  const adjektive = val('k1-adjektive');
+  const schreibgefuehl = val('k1-gefuehl');
+
+  // Abschnitt 2
+  const rhythmus = Array.from(document.querySelectorAll('#k2 .check-item.selected')).map(i => i.textContent.trim().replace('✓','').trim());
+  const lieblingsworte = val('k2-lieblingsworte');
+  const humor = val('k2-humor');
+  const emotionen = Array.from(document.querySelectorAll('#k2 .check-item.selected')).map(i => i.textContent.trim().replace('✓','').trim());
+
+  // Abschnitt 3
+  const roterf = val('k3-roterfaden');
+  const themen = val('k3-themen');
+  const werte = Array.from(document.querySelectorAll('#k3 .check-item.selected')).map(i => i.textContent.trim().replace('✓','').trim());
+
+  // Abschnitt 4
+  const beziehung = Array.from(document.querySelectorAll('#k4 .check-item.selected')).map(i => i.textContent.trim().replace('✓','').trim());
+  const gefuehlLeserin = val('k4-gefuehl-leserin');
+  const lieblingstext = val('k4-lieblingstext');
+
+  // Abschnitt 5
+  const nieworte = val('k5-nieworte');
+  const falscherTon = Array.from(document.querySelectorAll('#k5 .check-item.selected')).map(i => i.textContent.trim().replace('✓','').trim());
+  const unterschied = val('k5-unterschied');
+
+  // Abschnitt 6
+  const text1 = val('k6-text1');
+  const quelle1 = val('k6-quelle1');
+  const text2 = val('k6-text2');
+  const quelle2 = val('k6-quelle2');
+  const text3 = val('k6-text3');
+  const quelle3 = val('k6-quelle3');
+  const text4 = val('k6-text4');
+  const quelle4 = val('k6-quelle4');
+
+  let prompt = `Du bist meine Branding-Expertin und Sprach-Analytikerin. Ich habe meinen Brand Voice Fragebogen ausgefüllt und gebe dir jetzt alle Informationen — kombiniert mit meinen echten Texten. Deine Aufgabe: Analysiere alles und destilliere daraus meine unverwechselbare Schreibstimme. So präzise, dass du sie danach selbst trifft.
+
+════════════════════════════════════
+MEIN BRAND VOICE FRAGEBOGEN
+════════════════════════════════════
+
+▸ TON & ENERGIE
+`;
+  if (raumGefuehl.length > 0) prompt += `Meine Stimme fühlt sich an wie: ${raumGefuehl.join(', ')}\n`;
+  if (adjektive) prompt += `Meine Ton-Adjektive: ${adjektive}\n`;
+  if (schreibgefuehl) prompt += `Mein Gefühl beim Schreiben: ${schreibgefuehl}\n`;
+
+  prompt += `\n▸ SPRACHE & RHYTHMUS\n`;
+  if (rhythmus.length > 0) prompt += `Mein Satzbau: ${rhythmus.join(', ')}\n`;
+  if (lieblingsworte) prompt += `Lieblingsworte & Formulierungen: ${lieblingsworte}\n`;
+  if (humor) prompt += `Humor in meinen Texten: ${humor}\n`;
+
+  prompt += `\n▸ WERTE & KERNBOTSCHAFT\n`;
+  if (roterf) prompt += `Mein roter Faden: ${roterf}\n`;
+  if (themen) prompt += `Meine wiederkehrenden Themen: ${themen}\n`;
+  if (werte.length > 0) prompt += `Meine Werte: ${werte.join(', ')}\n`;
+
+  prompt += `\n▸ BEZIEHUNG ZUR LESERIN\n`;
+  if (beziehung.length > 0) prompt += `Ich begegne ihr als: ${beziehung.join(', ')}\n`;
+  if (gefuehlLeserin) prompt += `Was sie fühlen soll: ${gefuehlLeserin}\n`;
+  if (lieblingstext) prompt += `Mein Lieblingstext (Beschreibung): ${lieblingstext}\n`;
+
+  prompt += `\n▸ GRENZEN & NIE-WORTE\n`;
+  if (nieworte) prompt += `Wörter/Formulierungen die ich NIEMALS nutze: ${nieworte}\n`;
+  if (falscherTon.length > 0) prompt += `Ton der sich falsch anfühlt: ${falscherTon.join(', ')}\n`;
+  if (unterschied) prompt += `Was mich von typischen Coach-Texten unterscheidet: ${unterschied}\n`;
+
+  prompt += `\n════════════════════════════════════\nMEINE ECHTEN TEXTE ALS REFERENZ\n════════════════════════════════════\n`;
+
+  if (text1) {
+    prompt += `\n--- TEXT 1${quelle1 ? ` (${quelle1})` : ''} ---\n${text1}\n`;
+  }
+  if (text2) {
+    prompt += `\n--- TEXT 2${quelle2 ? ` (${quelle2})` : ''} ---\n${text2}\n`;
+  }
+  if (text3) {
+    prompt += `\n--- TEXT 3${quelle3 ? ` (${quelle3})` : ''} ---\n${text3}\n`;
+  }
+  if (text4) {
+    prompt += `\n--- TEXT 4${quelle4 ? ` (${quelle4})` : ''} ---\n${text4}\n`;
+  }
+
+  prompt += `\n════════════════════════════════════
+DEINE AUFGABE
+════════════════════════════════════
+
+Analysiere jetzt meinen Fragebogen und meine Texte gemeinsam. Gehe so vor:
+
+SCHRITT 1 — ANALYSE
+Fasse deine wichtigsten Beobachtungen zusammen:
+- Was ist der Grundton und die Energie meiner Stimme?
+- Was ist mein sprachlicher Rhythmus — wie baue ich Sätze?
+- Welche Wörter und Formulierungen sind typisch für mich?
+- Wie transportiere ich Emotionen?
+- Was unterscheidet mich von generischen Coach-Texten?
+- Was ist die "Seele" meiner Texte — das Unsagbare das trotzdem spürbar ist?
+
+SCHRITT 2 — TEST-TEXT
+Schreibe einen kurzen Test-Text (ca. 150 Wörter) zu diesem Thema in meiner Stimme:
+"Warum ich tue was ich tue — und was mich wirklich antreibt."
+
+Ich werde dir dann Feedback geben was trifft und was nicht — so lange bis es sich wirklich nach mir anfühlt.
+
+SCHRITT 3 — ABLAGE-BLOCK (nach meinem OK)
+Sobald der Test-Text stimmt, formulierst du meinen Brand Voice Block als kopierfertigen Eintrag für meine Claude Project Instructions.
+
+Starte jetzt mit Schritt 1.`;
+
+  document.getElementById('result-text').textContent = prompt;
+  document.getElementById('result-area').classList.add('visible');
+  document.getElementById('result-area').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+function copyResult() {
+  const text = document.getElementById('result-text').textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById('copy-btn');
+    btn.textContent = '✓ Kopiert!';
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = 'Prompt kopieren ↗';
+      btn.classList.remove('copied');
+    }, 2500);
+  });
+}
+
+updateProgress();
+</script>
+</body>
+</html>
